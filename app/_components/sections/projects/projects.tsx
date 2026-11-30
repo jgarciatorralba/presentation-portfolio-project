@@ -16,13 +16,15 @@ const createAnimationDelays = (projects: Project[]): Map<number, number> => {
     ]));
 }
 
+interface ProjectsProps {
+    hasNextPage: boolean;
+    prefetchedProjects: Project[];
+}
+
 export default function Projects({
     hasNextPage,
-    prefetchedProjects
-}: {
-    hasNextPage: boolean,
-    prefetchedProjects: Project[]
-}): JSX.Element {
+    prefetchedProjects,
+}: ProjectsProps): JSX.Element {
     const {
         append,
         hasNextPage: contextHasNextPage,
@@ -34,7 +36,7 @@ export default function Projects({
     const [isLoading, setIsLoading] = useState(false);
     const [showMoreHidden, setShowMoreHidden] = useState(false);
     const [animationDelaysByProjectId, setAnimationDelaysByProjectId] = useState<Map<number, number>>(() => new Map());
-    
+
     const showMoreTimeoutRef = useRef<number | null>(null);
 
     const toast = useToast();
@@ -42,7 +44,7 @@ export default function Projects({
     const canLoadMore = initialized
         ? contextHasNextPage
         : hasNextPage;
-        
+
     const displayedProjects = initialized
         ? projects
         : prefetchedProjects;

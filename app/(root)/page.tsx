@@ -5,6 +5,8 @@ import Intro from "@sections/intro";
 import Projects from "@sections/projects";
 import { JSX } from "react";
 
+export const dynamic = "force-dynamic";
+
 export default function Home(): JSX.Element {
   return (
     <main id="main-content" tabIndex={-1}>
